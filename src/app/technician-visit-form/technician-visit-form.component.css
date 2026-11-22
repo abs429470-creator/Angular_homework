@@ -99,28 +99,6 @@ form > div {
   gap: 0.25rem;
 }
 
-fieldset {
-  margin: 0;
-  padding: 1rem;
-  border: 1px solid #d9e6f5;
-  border-radius: 10px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-fieldset legend {
-  padding: 0 0.5rem;
-  font-weight: 700;
-  color: #1f3f68;
-}
-
-@media (max-width: 520px) {
-  fieldset {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ====== שדה חובה ריק / שגוי ====== */
 .required-mark {
   color: #d93025;

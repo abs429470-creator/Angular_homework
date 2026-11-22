@@ -15,25 +15,21 @@
     }
   </div>
 
-  <fieldset formGroupName="address">
-    <legend>כתובת</legend>
+  <div class="field">
+    <label for="street">כתובת: <span class="required-mark">*</span></label>
+    <input type="text" id="street" formControlName="street" [class.invalid]="isInvalid('street')" />
+    @if (isInvalid('street')) {
+      <small class="error">שדה חובה</small>
+    }
+  </div>
 
-    <div class="field">
-      <label for="street">רחוב: <span class="required-mark">*</span></label>
-      <input type="text" id="street" formControlName="street" [class.invalid]="isInvalid('address.street')" />
-      @if (isInvalid('address.street')) {
-        <small class="error">שדה חובה</small>
-      }
-    </div>
-
-    <div class="field">
-      <label for="city">עיר: <span class="required-mark">*</span></label>
-      <input type="text" id="city" formControlName="city" [class.invalid]="isInvalid('address.city')" />
-      @if (isInvalid('address.city')) {
-        <small class="error">שדה חובה</small>
-      }
-    </div>
-  </fieldset>
+  <div class="field">
+    <label for="city">עיר: <span class="required-mark">*</span></label>
+    <input type="text" id="city" formControlName="city" [class.invalid]="isInvalid('city')" />
+    @if (isInvalid('city')) {
+      <small class="error">שדה חובה</small>
+    }
+  </div>
 
   <div class="field">
     <label for="phoneNumber">טלפון: <span class="required-mark">*</span></label>

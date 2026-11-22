@@ -22,10 +22,8 @@ export class TechnicianVisitFormComponent {
   form = this.formBuilder.group({
     visitDate: ['', Validators.required],
     customerName: ['', Validators.required],
-    address: this.formBuilder.group({
-      street: ['', Validators.required],
-      city: ['', Validators.required]
-    }),
+    street: ['', Validators.required],
+    city: ['', Validators.required],
     phoneNumber: ['', [Validators.required, Validators.pattern(/^\d{10}$/)]],
     reason: ['' as Reason | '', Validators.required],
     invoiceNumber: [''],
@@ -44,10 +42,8 @@ export class TechnicianVisitFormComponent {
     this.form.controls.reason.valueChanges.subscribe(() => this.applyConditionalValidators());
   }
 
-  /** שדה מסומן כשגוי רק אחרי שהמשתמש נגע בו או שינה אותו */
   isInvalid(path: string): boolean {
-    const control = this.form.get(path);
-    return !!control && control.invalid && (control.touched || control.dirty);
+    return !!this.form.get(path)?.invalid;
   }
 
   submit(): void {
@@ -58,10 +54,7 @@ export class TechnicianVisitFormComponent {
       return;
     }
 
-    const value = this.form.getRawValue();
     // כאן יבוא שליחת ההזמנה לשרת
-    console.log('הזמנת ביקור טכנאי:', value);
-    this.form.reset();
   }
 
   /** עדכון דרישות החובה של מספר חשבונית ותיאור התקלה לפי סיבת הזימון */
