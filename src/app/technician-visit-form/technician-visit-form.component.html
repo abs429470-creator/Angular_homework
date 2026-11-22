@@ -1,0 +1,100 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="field">
+    <label for="visitDate">תאריך ביקור: <span class="required-mark">*</span></label>
+    <input type="date" id="visitDate" formControlName="visitDate" [class.invalid]="isInvalid('visitDate')" />
+    @if (isInvalid('visitDate')) {
+      <small class="error">שדה חובה</small>
+    }
+  </div>
+
+  <div class="field">
+    <label for="customerName">שם המזמין: <span class="required-mark">*</span></label>
+    <input type="text" id="customerName" formControlName="customerName" [class.invalid]="isInvalid('customerName')" />
+    @if (isInvalid('customerName')) {
+      <small class="error">שדה חובה</small>
+    }
+  </div>
+
+  <fieldset formGroupName="address">
+    <legend>כתובת</legend>
+
+    <div class="field">
+      <label for="street">רחוב: <span class="required-mark">*</span></label>
+      <input type="text" id="street" formControlName="street" [class.invalid]="isInvalid('address.street')" />
+      @if (isInvalid('address.street')) {
+        <small class="error">שדה חובה</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="city">עיר: <span class="required-mark">*</span></label>
+      <input type="text" id="city" formControlName="city" [class.invalid]="isInvalid('address.city')" />
+      @if (isInvalid('address.city')) {
+        <small class="error">שדה חובה</small>
+      }
+    </div>
+  </fieldset>
+
+  <div class="field">
+    <label for="phoneNumber">טלפון: <span class="required-mark">*</span></label>
+    <input
+      type="tel"
+      id="phoneNumber"
+      formControlName="phoneNumber"
+      maxlength="10"
+      inputmode="numeric"
+      [class.invalid]="isInvalid('phoneNumber')" />
+    @if (isInvalid('phoneNumber')) {
+      <small class="error">יש להזין מספר טלפון בן 10 ספרות</small>
+    }
+  </div>
+
+  <div class="field">
+    <label for="reason">סיבת הזימון: <span class="required-mark">*</span></label>
+    <select id="reason" formControlName="reason" [class.invalid]="isInvalid('reason')">
+      <option value="">בחרי סיבה</option>
+      @for (r of reasons; track r.value) {
+        <option [value]="r.value">{{ r.label }}</option>
+      }
+    </select>
+    @if (isInvalid('reason')) {
+      <small class="error">שדה חובה</small>
+    }
+  </div>
+
+  <div class="field">
+    <label for="invoiceNumber">
+      מספר חשבונית:
+      @if (isInvoiceRequired()) {
+        <span class="required-mark">*</span>
+      }
+    </label>
+    <input
+      type="text"
+      id="invoiceNumber"
+      formControlName="invoiceNumber"
+      [class.invalid]="isInvalid('invoiceNumber')" />
+    @if (isInvalid('invoiceNumber')) {
+      <small class="error">שדה חובה עבור התקנת מוצר חדש</small>
+    }
+  </div>
+
+  <div class="field">
+    <label for="malfunctionDescription">
+      תיאור התקלה:
+      @if (isDescriptionRequired()) {
+        <span class="required-mark">*</span>
+      }
+    </label>
+    <textarea
+      id="malfunctionDescription"
+      rows="4"
+      formControlName="malfunctionDescription"
+      [class.invalid]="isInvalid('malfunctionDescription')"></textarea>
+    @if (isInvalid('malfunctionDescription')) {
+      <small class="error">שדה חובה</small>
+    }
+  </div>
+
+  <button type="submit">שלח</button>
+</form>

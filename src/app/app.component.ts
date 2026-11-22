@@ -3,11 +3,12 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { product } from './product.interface';
 import { ProductDetilesComponent } from './product-detiles/product-detiles.component';
+import { TechnicianVisitFormComponent } from './technician-visit-form/technician-visit-form.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NgFor, ProductDetilesComponent],
+  imports: [RouterOutlet, NgFor, ProductDetilesComponent, TechnicianVisitFormComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
