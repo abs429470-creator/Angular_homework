@@ -1,0 +1,135 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 32px 16px;
+    background: linear-gradient(135deg, #eef4ff 0%, #f8fbff 100%);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+form {
+    width: min(580px, 100%);
+    margin: 0 auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 28px;
+    border: 1px solid #dbe4f0;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 12px 32px rgba(31, 52, 83, 0.12);
+}
+
+form.en {
+    direction: ltr;
+}
+
+form.he {
+    direction: rtl;
+}
+
+h1 {
+    margin: 8px 0 18px;
+    color: #1f3a5f;
+    font-size: 28px;
+    line-height: 1.2;
+    text-align: start;
+}
+
+button {
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+button[type="button"] {
+    align-self: flex-end;
+    padding: 8px 14px;
+    border: 1px solid #b9cbe1;
+    background: #f4f7fb;
+    color: #315d8a;
+}
+
+button[type="button"]:hover {
+    background: #e8f0fa;
+}
+
+label {
+    margin-top: 4px;
+    color: #324a64;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+input,
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #bdc9d8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1f2d3d;
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input {
+    height: 44px;
+    padding: 0 12px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+    padding: 10px 12px;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #4c80c2;
+    box-shadow: 0 0 0 3px rgba(76, 128, 194, 0.14);
+}
+
+input.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched {
+    border-color: #c83c3c;
+}
+
+button[type="submit"] {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px 16px;
+    background: #315d8a;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+button[type="submit"]:hover {
+    background: #274b70;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(76, 128, 194, 0.28);
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    :host {
+        padding: 16px 10px;
+    }
+
+    form {
+        padding: 20px 16px;
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}

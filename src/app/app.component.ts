@@ -5,11 +5,12 @@ import { product } from './product.interface';
 import { ProductDetilesComponent } from './product-detiles/product-detiles.component';
 import { TechnicianVisitFormComponent } from './technician-visit-form/technician-visit-form.component';
 import { TimerComponent } from './timer/timer.component';
+import { FormForMunicipalTaxDiscountComponent } from './form-for-municipal-tax-discount/form-for-municipal-tax-discount.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NgFor, ProductDetilesComponent, TechnicianVisitFormComponent, TimerComponent],
+  imports: [RouterOutlet, NgFor, ProductDetilesComponent, TechnicianVisitFormComponent, TimerComponent, FormForMunicipalTaxDiscountComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })

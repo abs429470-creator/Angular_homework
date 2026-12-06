@@ -1,0 +1,89 @@
+<form
+    action=""
+    [formGroup]="municipalTaxDiscountForm"
+    (ngSubmit)="onSubmit()"
+    [className]="lan()"
+    [attr.dir]="service.getLanguageEnglish() ? 'ltr' : 'rtl'"
+>
+    <button type="button" (click)="toggleLanguage()">
+        @if (service.getLanguageEnglish()) {
+            עברית
+        } @else {
+            English
+        }
+    </button>
+    <label for="deadlineDate">
+        @if (service.getLanguageEnglish()) {
+            Last submission date:
+        } @else {
+            תאריך אחרון להגשה:
+        }
+    </label>
+    <input
+        type="date"
+        id="deadlineDate"
+        name="deadlineDate"
+        [value]="deadlineDateValue()"
+        (change)="setDeadlineDate($event)"
+    />
+   @if(service.getLanguageEnglish()) {
+        <h1>Form for municipal tax discount</h1>
+    } @else {
+        <h1>טופס להנחה בארנונה</h1>
+    }
+    <label for="name">
+        @if (service.getLanguageEnglish()) {
+            Name:
+        } @else {
+            שם:
+        }
+    </label>
+    <input type="text" name="name" id="name" formControlName="fullName" />
+    <label for="address">
+        @if (service.getLanguageEnglish()) {
+            Address:
+        } @else {
+            כתובת:
+        }
+    </label>
+    <input type="text" name="address" id="address" formControlName="address" />
+    <label for="phone">
+        @if (service.getLanguageEnglish()) {
+            Phone:
+        } @else {
+            טלפון:
+        }
+    </label>
+    <input type="text" name="phone" id="phone" formControlName="phone" />
+    <label for="numberOfchildren">
+        @if (service.getLanguageEnglish()) {
+            Number of children:
+        } @else {
+            מספר ילדים:
+        }
+    </label>
+    <input type="number" name="numberOfchildren" id="numberOfchildren" formControlName="numberOfchildren" />
+    <label for="averageIncomePerCapita">
+        @if (service.getLanguageEnglish()) {
+            Average income per capita:
+        } @else {
+            ממוצע הכנסה לנפש:
+        }
+    </label>
+    <input type="number" name="averageIncomePerCapita" id="averageIncomePerCapita" formControlName="averageIncomePerCapita" />
+    <label for="Notes">
+        @if (service.getLanguageEnglish()) {
+            Notes:
+        } @else {
+            הערות:
+        }
+    </label>
+    <textarea name="Notes" id="Notes" formControlName="Notes"></textarea>
+    <button type="submit" >
+        @if (service.getLanguageEnglish()) {
+            Send
+        } @else {
+            שלח
+        }
+    </button>
+</form>
