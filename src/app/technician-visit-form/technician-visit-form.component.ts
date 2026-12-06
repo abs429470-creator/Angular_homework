@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 type Reason = 'installation' | 'warranty' | 'outOfWarranty';
@@ -30,16 +30,17 @@ export class TechnicianVisitFormComponent {
     malfunctionDescription: ['']
   });
 
-  /** הסיבה שנבחרה כ-signal, כדי שהחובה המותנית תתעדכן אוטומטית בתבנית */
-  private selectedReason = computed(() => this.form.controls.reason.value);
-
-  readonly isInvoiceRequired = computed(() => this.selectedReason() === 'installation');
-  readonly isDescriptionRequired = computed(
-    () => this.selectedReason() === 'warranty' || this.selectedReason() === 'outOfWarranty'
-  );
-
   constructor() {
     this.form.controls.reason.valueChanges.subscribe(() => this.applyConditionalValidators());
+  }
+
+  isInvoiceRequired(): boolean {
+    return this.form.controls.reason.value === 'installation';
+  }
+
+  isDescriptionRequired(): boolean {
+    const reason = this.form.controls.reason.value;
+    return reason === 'warranty' || reason === 'outOfWarranty';
   }
 
   isInvalid(path: string): boolean {
