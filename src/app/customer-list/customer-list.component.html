@@ -1,0 +1,24 @@
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Sum</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (item of customers; track $index) {
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.email }}</td>
+                <td>{{ item.sum }}</td>
+                <td>
+                    @if (item.paid) {
+                        <span style="color: green;">Paid</span>
+                    } @else {
+                        <span style="color: red;">Not Paid</span>
+                    }
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
@@ -8,23 +8,24 @@ describe('AppComponent', () => {
     }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it(`should have the 'lesson_3' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('lesson_3');
-  });
-
-  it('should render the product page and all products', () => {
+  it('should show the annual summary for a manager after permissions load', fakeAsync(() => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('מוצרים שעושים את ההבדל');
-    expect(compiled.querySelectorAll('app-product-detiles').length).toBe(4);
-  });
+    expect(fixture.nativeElement.textContent).toContain('Loading user permissions...');
+
+    tick(10000);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-annual-financial-summary')).not.toBeNull();
+  }));
+
+  it('should show the customer list for a secretary after permissions load', fakeAsync(() => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.componentInstance.userRole = 'secretary';
+    fixture.detectChanges();
+
+    tick(10000);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-customer-list')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-annual-financial-summary')).toBeNull();
+  }));
 });

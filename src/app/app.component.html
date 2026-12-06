@@ -6,5 +6,18 @@
 </main>
 <app-product-detiles *ngFor="let p of product_list" [myProduct]="p"></app-product-detiles> -->
 <!-- <app-technician-visit-form></app-technician-visit-form> -->
-<app-form-for-municipal-tax-discount></app-form-for-municipal-tax-discount>
+<!-- <app-form-for-municipal-tax-discount></app-form-for-municipal-tax-discount> -->
+<button class="role-toggle" type="button" (click)="toggleUserRole()">
+  {{ userRole === 'manager' ? 'מעבר למצב מזכיר' : 'מעבר למצב מנהל' }}
+</button>
+
+@if (userRolePromise | async; as role) {
+  @if (role === 'manager') {
+    <app-annual-financial-summary></app-annual-financial-summary>
+  } @else {
+    <app-customer-list></app-customer-list>
+  }
+} @else {
+  <p>Loading user permissions...</p>
+}
 <router-outlet />
